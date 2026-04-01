@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: codeReview
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/codereview_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope: user:email,read:user
+            redirect-uri: "{baseUrl}/auth/github/callback"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:votre-secret-256-bits-minimum-change-en-prod-!}
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+
+  cookie:
+    secure: false
+    same-site: Lax
+
+logging:
+  level:
+    com.ia.codeReview: DEBUG
+    org.springframework.security: INFO
